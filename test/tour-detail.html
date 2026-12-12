@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tour tuyển chọn | Golden Trip</title>
+  <meta name="description" content="Khám phá lịch trình tour và đặt chuyến đi tiếp theo cùng Golden Trip.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo.jpg" alt="Logo" width="40" height="40" class="rounded-circle">
+        <span class="brand-name">Golden Trip</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tour-search">Tìm tour</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-detail.html">Tour</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-detail.html?favorites=1"><i class="bi bi-heart" aria-hidden="true"></i> Yêu thích <span id="favorite-count" class="favorite-count">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="d-flex ms-3">
+          <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" aria-label="Bật chế độ tối" aria-pressed="false">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-label">Chế độ tối</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <div class="container-main">
+
+      <div id="mainContent" class="tour-card"></div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3 class="mb-0 p-2" style="background:var(--success);color:#fff;font-size:16px">Giá từ</h3>
+          <div class="card-body">
+            <div class="price-large" id="giaBenPhai">-</div>
+            <div class="meta mb-2" id="maChuongTrinh">Mã chương trình: -</div>
+
+            <button id="moDat" class="btn btn-success w-100 mb-2" data-bs-toggle="modal" data-bs-target="#modalDat">
+              <i class="bi bi-calendar-event"></i> Chọn ngày khởi hành
+            </button>
+
+            <button id="nutDat" class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#modalDat">
+              <i class="bi bi-cart-check"></i> Đặt tour ngay
+
+            </button>
+          </div>
+        </div>
+
+
+        <div class="card">
+          <h3 class="mb-0 p-2" style="background:var(--success);color:#fff;font-size:16px">Liên hệ tư vấn</h3>
+          <div class="card-body">
+            <p class="mb-1"><i class="bi bi-telephone"></i> Hotline: 0904 678 215</p>
+            <p class="mb-0"><i class="bi bi-envelope"></i> Email: hello.goldentrip@gmail.com</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Modal đặt tour -->
+    <div class="modal fade" id="modalDat" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Đặt tour</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">
+            <form id="formDat">
+              <div class="mb-3">
+                <label class="form-label">Tour</label>
+                <input type="text" id="tenChuyenDiModal" class="form-control" readonly>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Ngày khởi hành</label>
+                  <input type="date" id="ngayKhoiHanh" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Số người (người lớn)</label>
+                  <input type="number" id="soNguoiLon" class="form-control" min="0" max="10" value="0" required>
+                </div>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Số trẻ em (&lt;<span id="gioiHanTuoi">10</span> tuổi)</label>
+                  <input type="number" id="soTreEm" class="form-control" min="0" max="10" value="0" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Họ và tên</label>
+                <input type="text" id="hoTen" class="form-control" placeholder="Nguyễn Văn A" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Số điện thoại</label>
+                <input type="tel" id="soDienThoai" class="form-control" placeholder="09xxxxxxxx" maxlength="10"
+                  required>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <div>
+                  <div class="small text-muted">Giá người lớn</div>
+                  <div id="giaNguoiLonModal" class="fw-bold"></div>
+                  <div class="small text-muted">Giá trẻ em (<span id="phanTramGiam">40</span>% giảm)</div>
+                  <div id="giaTreEmModal" class="fw-bold"></div>
+                </div>
+                <div class="text-end">
+                  <div class="small text-muted">Tổng tiền</div>
+                  <div id="tongTienModal" class="fw-bold fs-5 text-danger"></div>
+                </div>
+              </div>
+
+              <div class="mt-3 d-grid">
+                <button type="submit" class="btn btn-success">Xác nhận đặt</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-dark text-white py-3 mt-5">
+    <div class="container text-center">
+      <p class="mb-1"> Golden Trip <i class="bi bi-stars"></i></p>
+      <p class="small mb-0">Email: hello.goldentrip@gmail.com • Phone: 0904 678 215</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/favorites.js"></script>
+  <script>
+    const dsChuyenDi = {
+      "TL-01": {
+        ma: "TL-01", ten: "Đà Lạt 3N2Đ - Thành phố ngàn hoa", giaNguoiLonText: "3.890.000đ", giaNguoiLonNum: 3890000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe giường nằm", anh: "img/dalat.jpg", diemDen: "Nhà thờ Con Gà, Quảng trường Lâm Viên, Vườn hoa", amThuc: "Lẩu gà lá é, bánh căn", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Quanh năm", khuyenMai: "Giảm 5% khi đặt trước 15 ngày", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành từ TP. HCM – đến Đà Lạt", "Tham quan Quảng trường Lâm Viên", "Dạo chợ đêm, thử đặc sản địa phương"] },
+          { ngay: 2, noidung: ["Vườn hoa Thành phố", "Tham quan Đồi chè Cầu Đất", "Buổi tối tự do khám phá"] },
+          { ngay: 3, noidung: ["Check-out, mua đặc sản", "Khởi hành về TP. HCM"] }
+        ]
+      },
+
+      "NT-01": {
+        ma: "NT-01", ten: "Nha Trang 3N2Đ - Thiên đường biển", giaNguoiLonText: "4.990.000đ", giaNguoiLonNum: 4990000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe du lịch + Cano", anh: "img/nhatrang.jpg", diemDen: "VinWonders, Hòn Mun, Bãi Dài", amThuc: "Hải sản tươi sống", doiTuong: "Gia đình, team building", timeSuggest: "Tháng 2 - Tháng 8", khuyenMai: "Miễn phí lặn ngắm san hô", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Tham quan VinWonders"] },
+          { ngay: 2, noidung: ["Cano ra đảo Hòn Mun", "Ngắm san hô (tùy chọn lặn) "] },
+          { ngay: 3, noidung: ["Tham quan Chợ Đầm, về TP. HCM"] }]
+      },
+
+      "PQ-01": {
+        ma: "PQ-01", ten: "Phú Quốc 4N3Đ - Hòn ngọc phương Nam", giaNguoiLonText: "6.490.000đ", giaNguoiLonNum: 6490000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "4 ngày 3 đêm", phuongTien: "Máy bay + Cano", anh: "img/phuquoc.jpg", diemDen: "Grand World, Bãi Sao, Hòn Thơm", amThuc: "Buffet, BBQ hải sản", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Tháng 10 - Tháng 4", khuyenMai: "Tặng vé xem show biển", lichTrinh: [
+          { ngay: 1, noidung: ["Đến Phú Quốc, nhận phòng", "Tham quan chợ đêm Dinh Cậu"] },
+          { ngay: 2, noidung: ["Grand World, VinWonders Phú Quốc"] },
+          { ngay: 3, noidung: ["Cano ra Hòn Thơm", "BBQ trên bãi biển"] },
+          { ngay: 4, noidung: ["Mua đặc sản, về lại TP. HCM"] }]
+      },
+
+      "DN-01": {
+        ma: "DN-01", ten: "Đà Nẵng - Hội An 3N2Đ", giaNguoiLonText: "5.100.000đ", giaNguoiLonNum: 5100000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Máy bay", anh: "img/danang.jpg", diemDen: "Bà Nà Hills, Cầu Rồng, Phố cổ Hội An", amThuc: "Mì Quảng, Cao Lầu", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Quanh năm", khuyenMai: "Miễn phí tham quan Bà Nà (tuỳ đợt)", lichTrinh: [
+          { ngay: 1, noidung: ["Đến Đà Nẵng, nhận phòng", "Tham quan Cầu Rồng, đi dạo bãi biển Mỹ Khê"] },
+          { ngay: 2, noidung: ["Bà Nà Hills - Khu vui chơi, check-in"] },
+          { ngay: 3, noidung: ["Hội An - Phố cổ, thả đèn hoa đăng (tuỳ mùa)"] }]
+      },
+
+      "SP-01": {
+        ma: "SP-01", ten: "Sa Pa 3N2Đ - Trải nghiệm núi rừng", giaNguoiLonText: "3.450.000đ", giaNguoiLonNum: 3450000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe giường nằm", anh: "img/sapa.jpg", diemDen: "Fansipan, Cát Cát, bản Tả Van", amThuc: "Thịt trâu gác bếp, thắng cố", doiTuong: "Gia đình, phượt", timeSuggest: "Tháng 9 - Tháng 4", khuyenMai: "Giảm giá mùa thấp điểm", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Khám phá chợ đêm Sa Pa"] },
+          { ngay: 2, noidung: ["Cáp treo lên Fansipan", "Tham quan bản Cát Cát"] },
+          { ngay: 3, noidung: ["Tản bộ, mua đồ đặc sản, trở về"] }]
+      },
+
+      "HG-01": {
+        ma: "HG-01", ten: "Hà Giang 4N3Đ - Vùng cao kỳ vĩ", giaNguoiLonText: "4.800.000đ", giaNguoiLonNum: 4800000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "4 ngày 3 đêm", phuongTien: "Xe du lịch", anh: "img/hagiang.jpg", diemDen: "Đèo Mã Pí Lèng, Đồng Văn, Lũng Cú", amThuc: "Thắng cố, thắng dẩy", doiTuong: "Phượt, khám phá", timeSuggest: "Tháng 3 - Tháng 10", khuyenMai: "Giảm giá đoàn lớn", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, dừng chân tại Làng Văn Hóa"] },
+          { ngay: 2, noidung: ["Đồng Văn - Phố cổ, cao nguyên đá"] },
+          { ngay: 3, noidung: ["Mã Pí Lèng, chinh phục đèo"] },
+          { ngay: 4, noidung: ["Trở về, kết thúc hành trình"] }]
+      },
+
+      "HU-01": {
+        ma: "HU-01", ten: "Huế - Cố đô 3N2Đ", giaNguoiLonText: "2.990.000đ", giaNguoiLonNum: 2990000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe du lịch", anh: "img/hue.jpg", diemDen: "Kinh thành Huế, chùa Thiên Mụ, lăng Tự Đức", amThuc: "Cơm hến, bún bò Huế", doiTuong: "Gia đình, người lớn tuổi", timeSuggest: "Tháng 2 - Tháng 9", khuyenMai: "Ưu đãi nhóm", lichTrinh: [
+          { ngay: 1, noidung: ["Tham quan Kinh thành Huế", "Dạo sông Hương buổi tối"] },
+          { ngay: 2, noidung: ["Lăng Tự Đức, lăng Minh Mạng"] },
+          { ngay: 3, noidung: ["Chợ Đông Ba, mua sắm - kết thúc"] }]
+      },
+
+      "HL-01": {
+        ma: "HL-01", ten: "Hạ Long 2N1Đ - Kỳ quan vịnh biển", giaNguoiLonText: "2.450.000đ", giaNguoiLonNum: 2450000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "2 ngày 1 đêm", phuongTien: "Xe + Tàu", anh: "img/halong.jpg", diemDen: "Vịnh Hạ Long, Hang Sửng Sốt", amThuc: "Hải sản tươi sống", doiTuong: "Gia đình, khách đoàn", timeSuggest: "Quanh năm", khuyenMai: "Giảm cho đoàn lớn", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành - Check-in tàu", "Tham quan Hang Sửng Sốt"] },
+          { ngay: 2, noidung: ["Sunset trên vịnh, về đất liền"] }]
+      },
+
+      "MD-01": {
+        ma: "MD-01", ten: "Măng Đen 3N2Đ - Xanh mát đại ngàn", giaNguoiLonText: "3.150.000đ", giaNguoiLonNum: 3150000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe du lịch", anh: "img/mangden.jpg", diemDen: "Khánh Lâm, thác Pa Sỹ, hồ Đăk Ke", amThuc: "Cơm lam, đặc sản Tây Nguyên", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Quanh năm", khuyenMai: "Tặng vé tham quan thác", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Tham quan hồ Đăk Ke"] },
+          { ngay: 2, noidung: ["Thác Pa Sỹ, chùa Khánh Lâm"] },
+          { ngay: 3, noidung: ["Mua đặc sản, trở về"] }]
+      },
+
+      "QB-01": {
+        ma: "QB-01", ten: "Quảng Bình 3N2Đ - Hang động kỳ thú", giaNguoiLonText: "4.250.000đ", giaNguoiLonNum: 4250000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe du lịch", anh: "img/quangbinh.jpg", diemDen: "Phong Nha, Sơn Đoòng tham quan khu vực, suối Moọc", amThuc: "Cháo canh, bánh lọc", doiTuong: "Gia đình, khám phá", timeSuggest: "Tháng 9 - Tháng 8", khuyenMai: "Giảm 10% đoàn từ 5 người", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Tham quan suối Moọc"] },
+          { ngay: 2, noidung: ["Thăm động Phong Nha"] },
+          { ngay: 3, noidung: ["Tự do mua sắm, kết thúc"] }]
+      },
+
+      "QN-01": {
+        ma: "QN-01", ten: "Quy Nhơn 3N2Đ - Eo Gió biển xanh", giaNguoiLonText: "4.650.000đ", giaNguoiLonNum: 4650000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Máy bay", anh: "img/quynhon.jpg", diemDen: "Kỳ Co, Eo Gió, Tháp Đôi", amThuc: "Hải sản, bánh ít lá gai", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Tháng 2 - Tháng 8", khuyenMai: "Tặng tour Kỳ Co", lichTrinh: [
+          { ngay: 1, noidung: ["Đến Quy Nhơn, nhận phòng", "Tham quan Tháp Đôi"] },
+          { ngay: 2, noidung: ["Kỳ Co, Eo Gió, lặn ngắm san hô"] },
+          { ngay: 3, noidung: ["Mua đặc sản, bay về"] }]
+      },
+
+      "TN-01": {
+        ma: "TN-01", ten: "Tây Nguyên 4N3Đ - Đại ngàn hùng vĩ", giaNguoiLonText: "5.350.000đ", giaNguoiLonNum: 5350000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "4 ngày 3 đêm", phuongTien: "Máy bay + Xe du lịch", anh: "img/taynguyen.jpg", diemDen: "Buôn Ma Thuột, Gia Lai, hồ Lắk", amThuc: "Cà phê Buôn Ma Thuột, gà nướng", doiTuong: "Khám phá, gia đình", timeSuggest: "Tháng 11 - Tháng 4", khuyenMai: "Tặng cà phê đặc sản", lichTrinh: [
+          { ngay: 1, noidung: ["Đến Pleiku, tham quan thành phố"] },
+          { ngay: 2, noidung: ["Hồ Lắk, làng văn hóa Ê Đê"] },
+          { ngay: 3, noidung: ["Buôn Ma Thuột, thác Dray Nur"] },
+          { ngay: 4, noidung: ["Mua cà phê, kết thúc"] }]
+      },
+
+      "CD-01": {
+        ma: "CD-01", ten: "Côn Đảo 3N2Đ - Hành trình huyền thoại", giaNguoiLonText: "7.290.000đ", giaNguoiLonNum: 7290000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Máy bay", anh: "img/condao.jpg", diemDen: "Nhà tù Côn Đảo, bãi Đầm Trầu", amThuc: "Hải sản Côn Đảo", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Tháng 2 - Tháng 9", khuyenMai: "Tặng vé tham quan di tích", lichTrinh: [
+          { ngay: 1, noidung: ["Bay Côn Đảo, nhận phòng", "Tham quan Đầm Trầu"] },
+          { ngay: 2, noidung: ["Nhà tù Côn Đảo, nghĩa trang Hàng Dương"] },
+          { ngay: 3, noidung: ["Tắm biển, mua quà, bay về"] }]
+      },
+
+      "DH-01": {
+        ma: "DH-01", ten: "Đồng Hới 2N1Đ - Nghỉ dưỡng biển", giaNguoiLonText: "2.850.000đ", giaNguoiLonNum: 2850000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "2 ngày 1 đêm", phuongTien: "Xe du lịch", anh: "img/donghoi.jpg", diemDen: "Bãi biển Nhật Lệ, thành cổ Đồng Hới", amThuc: "Bánh bèo, hải sản", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Quanh năm", khuyenMai: "Tặng vé tắm bùn", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Bãi biển Nhật Lệ"] },
+          { ngay: 2, noidung: ["Thành cổ Đồng Hới, trở về"] }]
+      },
+
+      "CN-01": {
+        ma: "CN-01", ten: "Di Linh 3N2Đ - Cao nguyên xanh", giaNguoiLonText: "3.290.000đ", giaNguoiLonNum: 3290000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe du lịch", anh: "img/dilinh.jpg", diemDen: "Hồ Nam Phương, thác Pongour, đồi chè", amThuc: "Cà phê, lẩu dê", doiTuong: "Gia đình, cặp đôi", timeSuggest: "Quanh năm", khuyenMai: "Tặng vé tham quan đồi chè", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Tham quan đồi chè"] },
+          { ngay: 2, noidung: ["Thác Pongour, hồ Nam Phương"] },
+          { ngay: 3, noidung: ["Mua đặc sản, trở về"] }]
+      },
+
+      "PT-01": {
+        ma: "PT-01", ten: "Phan Thiết 3N2Đ - Mũi Né sôi động", giaNguoiLonText: "3.950.000đ", giaNguoiLonNum: 3950000, phanTramGiamTreEm: 40, gioiHanTuoi: 10, duration: "3 ngày 2 đêm", phuongTien: "Xe du lịch", anh: "img/phanthiet.jpg", diemDen: "Đồi cát bay, suối Tiên, làng chài", amThuc: "Chả cá, hải sản", doiTuong: "Gia đình, nhóm bạn", timeSuggest: "Tháng 11 - Tháng 5", khuyenMai: "Tặng xe jeep đồi cát", lichTrinh: [
+          { ngay: 1, noidung: ["Khởi hành, nhận phòng", "Suối Tiên"] },
+          { ngay: 2, noidung: ["Đồi cát bay, làng chài", "Chụp hoàng hôn"] },
+          { ngay: 3, noidung: ["Tự do, mua quà, trở về"] }]
+      }
+    };
+    const searchParams = new URLSearchParams(window.location.search);
+    let maChuyenDi = searchParams.get('id');
+    const requestedDestination = searchParams.get('dest') || '';
+    const priceLimitValue = searchParams.get('price') || '';
+    const requestedPrice = ['3', '6', '10'].includes(priceLimitValue) ? priceLimitValue : '';
+    const requestedDateValue = searchParams.get('date') || '';
+    const requestedDateParts = requestedDateValue.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const parsedRequestedDate = requestedDateParts
+      ? new Date(Number(requestedDateParts[1]), Number(requestedDateParts[2]) - 1, Number(requestedDateParts[3]))
+      : null;
+    const requestedDate = parsedRequestedDate &&
+      parsedRequestedDate.getFullYear() === Number(requestedDateParts[1]) &&
+      parsedRequestedDate.getMonth() === Number(requestedDateParts[2]) - 1 &&
+      parsedRequestedDate.getDate() === Number(requestedDateParts[3])
+      ? requestedDateValue
+      : '';
+    const showFavorites = searchParams.get('favorites') === '1';
+    const sortValue = searchParams.get('sort') || '';
+    const requestedSort = ['price-low', 'price-high'].includes(sortValue) ? sortValue : '';
+    const tourIdsByDestination = {
+      'Nha Trang': ['NT-01'],
+      'Huế': ['HU-01'],
+      'Đà Lạt': ['TL-01'],
+      'Phú Quốc': ['PQ-01'],
+      'Đà Nẵng': ['DN-01'],
+      'Sa Pa': ['SP-01'],
+      'Hà Giang': ['HG-01'],
+      'Hạ Long': ['HL-01']
+    };
+
+    const mainEl = document.getElementById('mainContent');
+    const giaBenPhaiEl = document.getElementById('giaBenPhai');
+    const maChuongTrinhEl = document.getElementById('maChuongTrinh');
+
+    function formatVND(n) { return n.toLocaleString('vi-VN') + ' đ'; }
+
+    function hienChiTietChuyenDi(cd) {
+      document.title = cd.ten + ' | Golden Trip';
+      document.getElementById('phanTramGiam').innerText = cd.phanTramGiamTreEm;
+      document.getElementById('gioiHanTuoi').innerText = cd.gioiHanTuoi;
+
+      let lichHtml = '';
+      cd.lichTrinh.forEach(ch => {
+        lichHtml += `<div class="timeline-item"><i class="bi bi-calendar-event"></i><div><strong>Ngày ${ch.ngay}</strong>`;
+        ch.noidung.forEach(p => { lichHtml += `<div class="small text-muted">• ${p}</div>`; });
+        lichHtml += `</div></div>`;
+      });
+
+      mainEl.innerHTML = `
+    <div class="d-flex gap-3 align-items-start flex-wrap">
+      <img class="thumb" src="${cd.anh}" alt="${cd.ten}" style="width:420px;max-height:320px;">
+      <div style="flex:1;min-width:260px;">
+        <h2 style="color:var(--success)">${cd.ten}</h2>
+        <button id="btnBack" class="btn btn-outline-secondary btn-sm mb-3" onclick="quayLaiDanhSach()">
+  ← Quay lại
+</button>
+
+        <div class="meta mb-2"><strong>Mã:</strong> ${cd.ma} • <strong>Thời gian:</strong> ${cd.duration}</div>
+        <div class="price-large">${cd.giaNguoiLonText}</div>
+        <p class="mt-2"><i class="bi bi-geo-alt-fill"></i> <strong>Phương tiện:</strong> ${cd.phuongTien}</p>
+        <p class="mt-2">${cd.diemDen}</p>
+
+        <div class="info-grid">
+          <div class="info-box"><div class="fw-bold">Điểm tham quan</div><div class="small text-muted mt-1">${cd.diemDen}</div></div>
+          <div class="info-box"><div class="fw-bold">Ẩm thực</div><div class="small text-muted mt-1">${cd.amThuc}</div></div>
+          <div class="info-box"><div class="fw-bold">Đối tượng</div><div class="small text-muted mt-1">${cd.doiTuong}</div></div>
+          <div class="info-box"><div class="fw-bold">Thời gian lý tưởng</div><div class="small text-muted mt-1">${cd.timeSuggest}</div></div>
+          <div class="info-box"><div class="fw-bold">Phương tiện</div><div class="small text-muted mt-1">${cd.phuongTien}</div></div>
+          <div class="info-box"><div class="fw-bold">Khuyến mãi</div><div class="small text-muted mt-1">${cd.khuyenMai}</div></div>
+        </div>
+
+        <div class="section mt-4">
+          <h5 style="color:var(--success);border-left:4px solid var(--primary);padding-left:8px;">Lịch trình chi tiết</h5>
+          <div class="timeline">${lichHtml}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+      giaBenPhaiEl.innerText = cd.giaNguoiLonText;
+      maChuongTrinhEl.innerText = 'Mã chương trình: ' + cd.ma;
+    }
+
+    function hienDanhSachChuyenDi() {
+      const selectedDestination = value => requestedDestination === value ? ' selected' : '';
+      const selectedPrice = value => requestedPrice === value ? ' selected' : '';
+      const selectedSort = value => requestedSort === value ? ' selected' : '';
+      const savedTours = new Set(window.GoldenTripFavorites.getAll());
+      const tours = Object.entries(dsChuyenDi).filter(([ma, cd]) => {
+        const matchesDestination = !requestedDestination ||
+          (tourIdsByDestination[requestedDestination] || []).includes(ma);
+        const matchesPrice = !requestedPrice ||
+          cd.giaNguoiLonNum < Number(requestedPrice) * 1000000;
+        const matchesFavorites = !showFavorites || savedTours.has(ma);
+        return matchesDestination && matchesPrice && matchesFavorites;
+      });
+      if (requestedSort === 'price-low') tours.sort((a, b) => a[1].giaNguoiLonNum - b[1].giaNguoiLonNum);
+      if (requestedSort === 'price-high') tours.sort((a, b) => b[1].giaNguoiLonNum - a[1].giaNguoiLonNum);
+
+      document.title = 'Danh sách chuyến đi | Golden Trip';
+      mainEl.innerHTML = `
+        <h3>${showFavorites ? 'Tour yêu thích' : requestedDestination || requestedPrice ? 'Kết quả tìm tour' : 'Danh sách chuyến đi'}</h3>
+        <form action="tour-detail.html" method="get" class="row g-3 align-items-end mb-3">
+          ${showFavorites ? '<input type="hidden" name="favorites" value="1">' : ''}
+          <div class="col-12 col-md-3">
+            <label for="filter-destination" class="form-label">Điểm đến</label>
+            <select class="form-select" id="filter-destination" name="dest">
+              <option value="">Tất cả điểm đến</option>
+              <option value="Nha Trang"${selectedDestination('Nha Trang')}>Nha Trang</option>
+              <option value="Huế"${selectedDestination('Huế')}>Huế</option>
+              <option value="Đà Lạt"${selectedDestination('Đà Lạt')}>Đà Lạt</option>
+              <option value="Phú Quốc"${selectedDestination('Phú Quốc')}>Phú Quốc</option>
+              <option value="Đà Nẵng"${selectedDestination('Đà Nẵng')}>Đà Nẵng</option>
+              <option value="Sa Pa"${selectedDestination('Sa Pa')}>Sa Pa</option>
+              <option value="Hà Giang"${selectedDestination('Hà Giang')}>Hà Giang</option>
+              <option value="Hạ Long"${selectedDestination('Hạ Long')}>Hạ Long</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2">
+            <label for="filter-date" class="form-label">Ngày khởi hành</label>
+            <input class="form-control" type="date" id="filter-date" name="date" data-min-departure>
+            <div class="form-text">Ngày đã chọn sẽ được chuyển sang bước đặt tour.</div>
+          </div>
+          <div class="col-12 col-md-2">
+            <label for="filter-price" class="form-label">Ngân sách</label>
+            <select class="form-select" id="filter-price" name="price">
+              <option value="">Mọi mức giá</option>
+              <option value="3"${selectedPrice('3')}>Dưới 3 triệu</option>
+              <option value="6"${selectedPrice('6')}>Dưới 6 triệu</option>
+              <option value="10"${selectedPrice('10')}>Dưới 10 triệu</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label for="filter-sort" class="form-label">Sắp xếp</label>
+            <select class="form-select" id="filter-sort" name="sort">
+              <option value="">Đề xuất</option>
+              <option value="price-low"${selectedSort('price-low')}>Giá thấp trước</option>
+              <option value="price-high"${selectedSort('price-high')}>Giá cao trước</option>
+            </select>
+          </div>
+          <div class="col-12 d-grid d-md-none">
+            <button class="btn btn-success" type="submit">Áp dụng bộ lọc</button>
+          </div>
+          <div class="d-none d-md-grid col-md-2">
+            <button class="btn btn-success" type="submit">Lọc tour</button>
+          </div>
+        </form>
+        <p id="tour-result-count" class="text-muted" role="status"></p>
+        <div class="row g-3" id="danhSach"></div>`;
+      const el = document.getElementById('danhSach');
+      document.getElementById('filter-date').value = requestedDate;
+      document.getElementById('tour-result-count').textContent =
+        `${tours.length} tour${showFavorites ? ' yêu thích' : ' phù hợp'}${requestedDate ? `; ngày khởi hành đã chọn: ${requestedDate}` : ''}.`;
+
+      if (!tours.length) {
+        const emptyMessage = showFavorites
+          ? 'Bạn chưa lưu tour nào. Hãy nhấn biểu tượng trái tim để thêm tour yêu thích.'
+          : 'Không tìm thấy tour phù hợp. Hãy thử thay đổi bộ lọc.';
+        el.innerHTML = `<div class="col-12"><p>${emptyMessage}</p></div>`;
+      }
+
+      for (const [k, cd] of tours) {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6 mb-3';
+        const detailParams = new URLSearchParams({ id: k });
+        if (requestedDestination) detailParams.set('dest', requestedDestination);
+        if (requestedPrice) detailParams.set('price', requestedPrice);
+        if (requestedDate) detailParams.set('date', requestedDate);
+        if (showFavorites) detailParams.set('favorites', '1');
+        if (requestedSort) detailParams.set('sort', requestedSort);
+        col.innerHTML = `
+      <div class="card h-100">
+        <img src="${cd.anh}" class="card-img-top" alt="${cd.ten}">
+        <button class="favorite-toggle" type="button" data-favorite-tour="${k}" aria-pressed="false">
+          <i class="bi bi-heart" aria-hidden="true"></i>
+        </button>
+        <div class="card-body">
+          <h5 class="card-title">${cd.ten}</h5>
+          <p class="card-text small text-muted">${cd.diemDen}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-bold text-danger">${cd.giaNguoiLonText}</div>
+            <div>
+              <a href="tour-detail.html?${detailParams.toString()}" class="btn btn-outline-success btn-sm">Chi tiết</a>
+              <button class="btn btn-success btn-sm ms-1" onclick="moDatNhanh('${k}')">Đặt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+        el.appendChild(col);
+      }
+    }
+
+    function taoUrlDanhSach() {
+      const params = new URLSearchParams();
+      if (requestedDestination) params.set('dest', requestedDestination);
+      if (requestedPrice) params.set('price', requestedPrice);
+      if (requestedDate) params.set('date', requestedDate);
+      if (showFavorites) params.set('favorites', '1');
+      if (requestedSort) params.set('sort', requestedSort);
+      return `tour-detail.html${params.toString() ? `?${params.toString()}` : ''}`;
+    }
+
+    window.addEventListener('goldentrip:favoriteschange', function () {
+      if (showFavorites && !maChuyenDi) hienDanhSachChuyenDi();
+    });
+
+    if (maChuyenDi && dsChuyenDi[maChuyenDi]) {
+      hienChiTietChuyenDi(dsChuyenDi[maChuyenDi]);
+    } else {
+      hienDanhSachChuyenDi();
+      giaBenPhaiEl.innerText = '-';
+      maChuongTrinhEl.innerText = 'Mã chương trình: -';
+    }
+
+    const formDat = document.getElementById('formDat');
+    const tenChuyenDiModal = document.getElementById('tenChuyenDiModal');
+    const giaNguoiLonModal = document.getElementById('giaNguoiLonModal');
+    const giaTreEmModal = document.getElementById('giaTreEmModal');
+    const tongTienModal = document.getElementById('tongTienModal');
+    const soNguoiLonEl = document.getElementById('soNguoiLon');
+    const soTreEmEl = document.getElementById('soTreEm');
+    const ngayKhoiHanhEl = document.getElementById('ngayKhoiHanh');
+    const hoTenEl = document.getElementById('hoTen');
+    const soDienThoaiEl = document.getElementById('soDienThoai');
+
+    function moDatNhanh(ma) {
+      maChuyenDi = ma;
+      const params = new URLSearchParams({ id: ma });
+      if (requestedDestination) params.set('dest', requestedDestination);
+      if (requestedPrice) params.set('price', requestedPrice);
+      if (requestedDate) params.set('date', requestedDate);
+      if (showFavorites) params.set('favorites', '1');
+      if (requestedSort) params.set('sort', requestedSort);
+      history.replaceState(null, '', `?${params.toString()}`);
+      hienChiTietChuyenDi(dsChuyenDi[ma]);
+      const modal = new bootstrap.Modal(document.getElementById('modalDat'));
+      dienThongTinModal(dsChuyenDi[ma]);
+      modal.show();
+    }
+
+    function getChuyenDiHienTai() {
+      if (maChuyenDi && dsChuyenDi[maChuyenDi]) return dsChuyenDi[maChuyenDi];
+      const ten = document.querySelector('#mainContent h2')?.innerText;
+      for (const k in dsChuyenDi) if (dsChuyenDi[k].ten === ten) return dsChuyenDi[k];
+      return Object.values(dsChuyenDi)[0];
+    }
+
+    function dienThongTinModal(cd) {
+      tenChuyenDiModal.value = cd.ten;
+      giaNguoiLonModal.innerText = formatVND(cd.giaNguoiLonNum);
+      const giaTre = Math.round(cd.giaNguoiLonNum * (1 - cd.phanTramGiamTreEm / 100));
+      giaTreEmModal.innerText = formatVND(giaTre);
+      document.getElementById('gioiHanTuoi').innerText = cd.gioiHanTuoi;
+
+      const today = new Date();
+      today.setDate(today.getDate() + 3);
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const minDate = `${yyyy}-${mm}-${dd}`;
+      ngayKhoiHanhEl.min = minDate;
+
+      soNguoiLonEl.value = 1;
+      soTreEmEl.value = 0;
+      ngayKhoiHanhEl.value = requestedDate >= minDate ? requestedDate : '';
+      capNhatTong();
+    }
+
+
+    document.getElementById('moDat').addEventListener('click', () => dienThongTinModal(getChuyenDiHienTai()));
+    document.getElementById('nutDat').addEventListener('click', () => dienThongTinModal(getChuyenDiHienTai()));
+
+    soNguoiLonEl.addEventListener('input', capNhatTong);
+    soTreEmEl.addEventListener('input', capNhatTong);
+
+    soDienThoaiEl.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); });
+
+    function capNhatTong() {
+      const cd = getChuyenDiHienTai();
+      const adults = Math.max(0, Math.min(10, Number(soNguoiLonEl.value || 0)));
+      const children = Math.max(0, Math.min(10, Number(soTreEmEl.value || 0)));
+      const childPrice = Math.round(cd.giaNguoiLonNum * (1 - cd.phanTramGiamTreEm / 100));
+      const total = adults * cd.giaNguoiLonNum + children * childPrice;
+      tongTienModal.innerText = formatVND(total);
+    }
+
+    formDat.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const cd = getChuyenDiHienTai();
+      const booking = {
+        ma: cd.ma,
+        ten: cd.ten,
+        ngay: ngayKhoiHanhEl.value,
+        nguoiLon: Number(soNguoiLonEl.value),
+        treEm: Number(soTreEmEl.value),
+        hoTen: hoTenEl.value.trim(),
+        soDienThoai: soDienThoaiEl.value.trim(),
+        tong: (Number(soNguoiLonEl.value) * cd.giaNguoiLonNum) + (Number(soTreEmEl.value) * Math.round(cd.giaNguoiLonNum * (1 - cd.phanTramGiamTreEm / 100)))
+      };
+      if (!booking.ngay || !booking.hoTen || !booking.soDienThoai) { alert('Vui lòng nhập đầy đủ thông tin.'); return; }
+      const bs = bootstrap.Modal.getInstance(document.getElementById('modalDat'));
+      bs.hide();
+      alert('Đặt tour thành công! Chúng tôi sẽ liên hệ lại sớm.\n\nChi tiết:\n' + booking.ma + ' • ' + booking.ngay + ' • ' + booking.nguoiLon + ' người lớn, ' + booking.treEm + ' trẻ em\nTổng: ' + formatVND(booking.tong));
+      console.log('ĐẶT TOUR', booking);
+      formDat.reset(); capNhatTong();
+    });
+    function quayLaiDanhSach() {
+      history.replaceState(null, '', taoUrlDanhSach());
+      hienDanhSachChuyenDi();
+
+      giaBenPhaiEl.innerText = '-';
+      maChuongTrinhEl.innerText = 'Mã chương trình: -';
+    }
+
+  </script>
+  <script src="js/main.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    flatpickr("#ngayKhoiHanh", {
+      dateFormat: "d/m/Y",
+      minDate: new Date().fp_incr(1)
+    });
+  </script>
+
+</body>
+
+</html>

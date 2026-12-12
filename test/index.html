@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Golden Trip | Hành trình đáng nhớ</title>
+  <meta name="description" content="Khám phá những tour du lịch Việt Nam được tuyển chọn cùng Golden Trip.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+  <header class="site-header"></header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo.jpg" alt="" width="40" height="40" class="rounded-circle">
+        <span class="brand-name">Golden Trip</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tour-search">Tìm tour</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-detail.html">Tour</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-detail.html?favorites=1"><i class="bi bi-heart" aria-hidden="true"></i> Yêu thích <span id="favorite-count" class="favorite-count">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="d-flex ms-3">
+          <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" aria-label="Bật chế độ tối" aria-pressed="false">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-label">Chế độ tối</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main>
+    
+<section id="heroSlider" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    
+    <div class="carousel-item active">
+  <div class="hero-slide hero-dalat">
+    <div class="overlay-dark"></div>
+    <div class="slide-content">
+      <p class="hero-eyebrow"><span></span> Đi chậm, sống trọn từng khoảnh khắc</p>
+      <h2>Nơi Đà Lạt<br>mở ra theo cách riêng</h2>
+      <p class="hero-description">Rừng thông, đồi chè và những buổi chiều lặng yên trong hành trình 3 ngày được cá nhân hóa.</p>
+      <div class="hero-actions">
+        <a href="tour-detail.html?id=TL-01" class="btn btn-warning btn-lg">Khám phá Đà Lạt</a>
+        <a href="#tour-search" class="hero-link">Tìm hành trình phù hợp <i class="bi bi-arrow-down-right"></i></a>
+      </div>
+      <div class="hero-meta"><span>03N2Đ</span><span>Trải nghiệm tự nhiên</span><span>Từ 3,89 triệu</span></div>
+    </div>
+  </div>
+</div>
+
+    <div class="carousel-item">
+      <div class="hero-slide hero-nhatrang">
+        <div class="overlay-dark"></div>
+        <div class="slide-content">
+          <p class="hero-eyebrow"><span></span> Biển xanh, nhịp sống thong thả</p>
+          <h2>Chạm vào<br>nắng và biển Nha Trang</h2>
+          <p class="hero-description">Cân bằng giữa nghỉ dưỡng ven biển, khám phá đảo và ẩm thực hải sản bản địa.</p>
+          <div class="hero-actions">
+            <a href="tour-detail.html?id=NT-01" class="btn btn-warning btn-lg">Khám phá Nha Trang</a>
+            <a href="#tour-search" class="hero-link">Chọn điểm đến <i class="bi bi-arrow-down-right"></i></a>
+          </div>
+          <div class="hero-meta"><span>03N2Đ</span><span>Biển & đảo</span><span>Từ 4,99 triệu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div class="hero-slide hero-phuquoc">
+        <div class="overlay-dark"></div>
+        <div class="slide-content">
+          <p class="hero-eyebrow"><span></span> Một mùa hè dài hơn</p>
+          <h2>Nghỉ dưỡng trọn vẹn<br>giữa đảo ngọc</h2>
+          <p class="hero-description">Hoàng hôn lặng lẽ, resort gần biển và những ngày đi không cần vội.</p>
+          <div class="hero-actions">
+            <a href="tour-detail.html?id=PQ-01" class="btn btn-warning btn-lg">Khám phá Phú Quốc</a>
+            <a href="#tour-search" class="hero-link">Xem mọi lựa chọn <i class="bi bi-arrow-down-right"></i></a>
+          </div>
+          <div class="hero-meta"><span>04N3Đ</span><span>Nghỉ dưỡng</span><span>Từ 6,49 triệu</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev"> <!--Nút chuyển ảnh-->
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+
+  </div>
+
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2"></button>
+  </div>
+</section>
+
+<section class="container py-4" id="tour-search">
+  <div class="p-4 p-md-5 bg-light rounded-4 shadow-sm">
+    <h2 class="h3 mb-3">Tìm chuyến đi phù hợp</h2>
+    <form action="tour-detail.html" method="get" class="row g-3 align-items-end">
+      <div class="col-12 col-md-3">
+        <label for="search-destination" class="form-label">Điểm đến</label>
+        <select class="form-select" id="search-destination" name="dest">
+          <option value="">Tất cả điểm đến</option>
+          <option value="Nha Trang">Nha Trang</option>
+          <option value="Huế">Huế</option>
+          <option value="Đà Lạt">Đà Lạt</option>
+          <option value="Phú Quốc">Phú Quốc</option>
+          <option value="Đà Nẵng">Đà Nẵng</option>
+          <option value="Sa Pa">Sa Pa</option>
+          <option value="Hà Giang">Hà Giang</option>
+          <option value="Hạ Long">Hạ Long</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3">
+        <label for="search-date" class="form-label">Ngày khởi hành</label>
+        <input class="form-control" type="date" id="search-date" name="date" data-min-departure>
+        <div class="form-text">Ngày đã chọn sẽ được chuyển sang bước đặt tour.</div>
+      </div>
+      <div class="col-12 col-md-3">
+        <label for="search-price" class="form-label">Ngân sách</label>
+        <select class="form-select" id="search-price" name="price">
+          <option value="">Mọi mức giá</option>
+          <option value="3">Dưới 3 triệu</option>
+          <option value="6">Dưới 6 triệu</option>
+          <option value="10">Dưới 10 triệu</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3 d-grid">
+        <button class="btn btn-success" type="submit">Tìm tour</button>
+      </div>
+    </form>
+    <div class="tour-quick-suggestions" aria-label="Gợi ý điểm đến nhanh">
+      <span class="text-muted small">Gợi ý nhanh:</span>
+      <button type="button" class="tour-chip" data-search-destination="Nha Trang">Du lịch biển</button>
+      <button type="button" class="tour-chip" data-search-destination="Đà Lạt">Không khí mát mẻ</button>
+      <button type="button" class="tour-chip" data-search-destination="Huế">Di sản văn hóa</button>
+    </div>
+  </div>
+</section>
+
+<section class="advantages py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Vì sao nên chọn Golden Trip?</h2>
+
+    <div class="row g-4">
+      
+      <div class="col-6 col-md-3">
+        <div class="adv-item">
+          <i class="bi bi-star-fill"></i>
+          <h5 class="mt-3">97% khách hài lòng</h5>
+          <p class="small text-muted">Uy tín được khẳng định</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="adv-item">
+          <i class="bi bi-bus-front-fill"></i>
+          <h5 class="mt-3">Xe đưa đón tận nơi</h5>
+          <p class="small text-muted">Thuận tiện – không lo di chuyển</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="adv-item">
+          <i class="bi bi-building"></i>
+          <h5 class="mt-3">Khách sạn cao cấp</h5>
+          <p class="small text-muted">Trải nghiệm thoải mái tối đa</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="adv-item">
+          <i class="bi bi-headset"></i>
+          <h5 class="mt-3">Hỗ trợ 24/7</h5>
+          <p class="small text-muted">An tâm trong mọi chuyến đi</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <section class="container py-5">
+      <h3 class="mb-4 text-center"><b>Các tour nổi bật</b></h3>
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up">
+          <div class="card h-100 shadow-sm">
+            <img src="img/nhatrang.jpg" class="card-img-top" alt="Tour 1">
+            <button class="favorite-toggle" type="button" data-favorite-tour="NT-01" aria-pressed="false">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+            </button>
+            <div class="card-body">
+              <h5 class="card-title">Tour 3N2Đ - Khám phá Nha Trang - thành phố du lịch</h5>
+              <p class="card-text">Kết hợp biển xanh, ẩm thực địa phương và nhiều hoạt động phù hợp cả gia đình lẫn nhóm bạn.</p>
+              <a href="tour-detail.html?id=NT-01" class="btn btn-outline-success btn-sm">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 shadow-sm">
+            <img src="img/hue.jpg" class="card-img-top" alt="Tour 2">
+            <button class="favorite-toggle" type="button" data-favorite-tour="HU-01" aria-pressed="false">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+            </button>
+            <div class="card-body">
+              <h5 class="card-title">Tour 3N2Đ - Khám phá Cố đô Huế</h5>
+              <p class="card-text">Đi chậm giữa di sản cố đô, thưởng thức tinh hoa ẩm thực và lắng nghe câu chuyện lịch sử địa phương.</p>
+              <a href="tour-detail.html?id=HU-01" class="btn btn-outline-success btn-sm">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 shadow-sm">
+            <img src="img/dalat.jpg" class="card-img-top" alt="Tour 3">
+            <button class="favorite-toggle" type="button" data-favorite-tour="TL-01" aria-pressed="false">
+              <i class="bi bi-heart" aria-hidden="true"></i>
+            </button>
+            <div class="card-body">
+              <h5 class="card-title"> Tour 3N2Đ - Khám phá Đà Lạt - Thành phố ngàn hoa</h5>
+              <p class="card-text">Rộn ràng với rừng thông, đồi chè và các không gian nghệ thuật đặc trưng của thành phố sương mù.</p>
+              <a href="tour-detail.html?id=TL-01" class="btn btn-outline-success btn-sm">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100 shadow-sm">
+            <img src="img/phuquoc.jpg" class="card-img-top" alt="Tour Phú Quốc">
+            <button class="favorite-toggle" type="button" data-favorite-tour="PQ-01" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i></button>
+            <div class="card-body"><h5 class="card-title">Tour 4N3Đ - Khám phá Phú Quốc</h5><p class="card-text">Một hành trình biển đảo đa sắc: ghé làng chài, tắm biển ngắm hoàng hôn và thử hải sản tươi.</p><a href="tour-detail.html?id=PQ-01" class="btn btn-outline-success btn-sm">Chi tiết</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="tour-detail.html" class="btn btn-success">Xem tất cả tour</a>
+      </div>
+    </section>
+
+    
+  <section class="bg-light py-5" id="reviews">
+  <div class="container">
+    <h3 class="mb-4 text-center" data-aos="fade-up"><b>Trải nghiệm thực tế từ du khách</b></h3>
+
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="text-center">
+          <h1 class="display-4 text-success fw-bold">4.8</h1>
+          <p class="mb-1">/ 5.0</p>
+          <div class="text-warning mb-2" style="font-size: 1.2rem">★★★★★</div>
+          <p class="text-muted small">Tổng hợp phản hồi sau hành trình</p>
+        </div>
+      </div>
+
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <div class="review-card p-3 rounded shadow-sm bg-white h-100">
+              <div class="d-flex align-items-center mb-2">
+                <span class="avatar avatar-initials me-2" aria-hidden="true">NA</span>
+                <div>
+                  <strong>Nguyễn An</strong><br>
+                  <span class="text-warning small">★★★★★</span>
+                </div>
+              </div>
+              <p class="small mb-0">“Thời gian di chuyển hợp lý, hướng dẫn viên luôn chủ động hỗ trợ cả đoàn.”</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card p-3 rounded shadow-sm bg-white h-100">
+              <div class="d-flex align-items-center mb-2">
+                <span class="avatar avatar-initials me-2" aria-hidden="true">QD</span>
+                <div>
+                  <strong>Quốc Dũng</strong><br>
+                  <span class="text-warning small">★★★★★</span>
+                </div>
+              </div>
+              <p class="small mb-0">“Tư vấn rõ ràng, thay đổi ngày đi được xử lý nhanh và không phát sinh phí bất ngờ.”</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card p-3 rounded shadow-sm bg-white h-100">
+              <div class="d-flex align-items-center mb-2">
+                <span class="avatar avatar-initials me-2" aria-hidden="true">KL</span>
+                <div>
+                  <strong>Khánh Linh</strong><br>
+                  <span class="text-warning small">★★★★★</span>
+                </div>
+              </div>
+              <p class="small mb-0">“Điểm dừng đẹp, ẩm thực địa phương phong phú và lịch trình không bị ép mua sắm.”</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card p-3 rounded shadow-sm bg-white h-100">
+              <div class="d-flex align-items-center mb-2">
+                <span class="avatar avatar-initials me-2" aria-hidden="true">TH</span>
+                <div>
+                  <strong>Thu Hương</strong><br>
+                  <span class="text-warning small">★★★★★</span>
+                </div>
+              </div>
+              <p class="small mb-0">“Đi cùng người lớn tuổi nhưng mọi khâu đón đưa và ăn nghỉ đều được chuẩn bị kỹ.”</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+   
+  <section class="bg-light py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6" data-aos="fade-right">
+            <ul>
+              <li>Ưu tiên lựa chọn điểm đến nổi bật cùng các trải nghiệm mang nét riêng địa phương.</li>
+              <li>Lịch trình cân đối thời gian khám phá và nghỉ ngơi thay vì tham quan liên tục.</li>
+              <li>Hỗ trợ chu đáo trước, trong và sau chuyến đi để du khách bớt lo việc tổ chức.</li>
+            </ul>
+
+          </div>
+          <div class="col-md-6" data-aos="fade-left">
+            <div class="p-4 border rounded">
+              <h5>Nhận gợi ý hành trình miễn phí</h5>
+              <form id="subscribe-form" class="row g-2">
+                <div class="col-8"><input type="text" class="form-control" placeholder="Tên của bạn" required></div>
+                <div class="col-4"><button class="btn btn-success w-100" type="submit">Gửi</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-1"> Golden Trip <i class="bi bi-stars"></i></p>
+      <p class="small mb-0">Email: hello.goldentrip@gmail.com • Phone: 0904 678 215</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+ 
+
+<div id="preloader">
+  <img src="img/plane.png" class="plane-zoom" alt="plane">
+  <div id="flash"></div>
+</div>
+
+
+
+</body>
+
+</html>

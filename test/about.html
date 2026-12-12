@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Về Golden Trip | Du lịch tinh tuyển</title>
+  <meta name="description" content="Khám phá câu chuyện và triết lý du lịch của Golden Trip.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo.jpg" alt="" width="40" height="40" class="rounded-circle">
+        <span class="brand-name">Golden Trip</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tour-search">Tìm tour</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-detail.html">Tour</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-detail.html?favorites=1"><i class="bi bi-heart" aria-hidden="true"></i> Yêu thích <span id="favorite-count" class="favorite-count">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="d-flex ms-3">
+          <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" aria-label="Bật chế độ tối" aria-pressed="false">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-label">Chế độ tối</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="about-banner position-relative">
+    <img src="img/dalat.jpg" class="w-100 banner-img" alt="Thành phố Đà Lạt giữa rừng thông">
+    <div class="banner-overlay"></div>
+    <div class="banner-text text-center text-white">
+      <p class="eyebrow">NHỮNG CHUYẾN ĐI CÓ HỒI ỨC</p>
+      <h1>Golden Trip</h1>
+      <p>Khám phá trọn vẹn, đi theo nhịp riêng của bạn.</p>
+    </div>
+  </section>
+
+  <section class="py-5 text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-4 text-success">Vì sao Golden Trip tồn tại</h2>
+      <p class="text" data-aos="fade-up">
+        Chúng tôi xây dựng những hành trình mà du khách không chỉ nhìn, mà còn thực sự sống cùng văn hóa, con người
+        và nhịp đời của mỗi điểm đến. Từ lựa chọn địa điểm nghỉ đến lịch trình hàng ngày, mọi chi tiết đều được
+        thiết kế để chuyến đi vừa thoải mái, vừa mang lại nhiều khám phá đáng nhớ.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-light py-5">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="p-4 bg-white rounded shadow-sm h-100">
+            <i class="bi bi-bullseye text-success display-5 mb-3"></i>
+            <h5 class="fw-bold">Sứ mệnh</h5>
+            <p>Kết nối du khách với trải nghiệm địa phương chân thực, an toàn và giàu cảm hứng.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="p-4 bg-white rounded shadow-sm h-100">
+            <i class="bi bi-eye text-success display-5 mb-3"></i>
+            <h5 class="fw-bold">Tầm nhìn</h5>
+            <p>Trở thành lựa chọn du lịch tin cậy cho những hành trình khám phá bền vững tại Việt Nam.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="p-4 bg-white rounded shadow-sm h-100">
+            <i class="bi bi-heart text-success display-5 mb-3"></i>
+            <h5 class="fw-bold">Giá trị cốt lõi</h5>
+            <p>Chọn lọc kỹ lưỡng, minh bạch trong dịch vụ, và đặt sự thoải mái của khách lên hàng đầu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="py-5 text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-4 text-success">Dấu mốc đồng hành</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h1 class="text-success fw-bold counter" data-target="10">0</h1>
+          <p class="small text-muted" id="solieu">Năm phát triển dịch vụ</p>
+        </div>
+        <div class="col-md-3">
+          <h1 class="text-success fw-bold counter" data-target="150">0</h1>
+          <p class="small text-muted" id="solieu">Hành trình đã tổ chức</p>
+        </div>
+        <div class="col-md-3">
+          <h1 class="text-success fw-bold counter" data-target="4800">0</h1>
+          <p class="small text-muted" id="solieu">Lượt khách đồng hành</p>
+        </div>
+        <div class="col-md-3">
+          <h1 class="text-success fw-bold counter" data-target="24">0</h1>
+          <p class="small text-muted" id="solieu">Giờ hỗ trợ khi cần</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-light py-5">
+    <div class="container">
+      <h2 class="fw-bold mb-5 text-center text-success">Người đồng hành của bạn</h2>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg" data-aos="fade-up">
+          <div class="team-avatar" aria-hidden="true">YT</div>
+          <h6>Yến Thư</h6><p class="small text-muted">Chuyên gia tuyến miền Trung</p>
+          <div>
+            <a href="#" class="text-success me-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-success"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg" data-aos="fade-up" data-aos-delay="100">
+          <div class="team-avatar" aria-hidden="true">HA</div>
+          <h6>Hà Anh</h6><p class="small text-muted">Chuyên gia tuyến ven biển</p>
+          <div>
+            <a href="#" class="text-success me-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-success"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg" data-aos="fade-up" data-aos-delay="200">
+          <div class="team-avatar" aria-hidden="true">NC</div>
+          <h6>Ngọc Châu</h6><p class="small text-muted">Chuyên gia trải nghiệm địa phương</p>
+          <div>
+            <a href="#" class="text-success me-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-success"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg" data-aos="fade-up" data-aos-delay="300">
+          <div class="team-avatar" aria-hidden="true">DH</div>
+          <h6>Diễm Hằng</h6><p class="small text-muted">Điều phối lịch trình</p>
+          <div>
+            <a href="#" class="text-success me-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-success"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg" data-aos="fade-up" data-aos-delay="400">
+          <div class="team-avatar" aria-hidden="true">TT</div>
+          <h6>Thanh Thảo</h6><p class="small text-muted">Chuyên gia tuyến Tây Bắc</p>
+          <div>
+            <a href="#" class="text-success me-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-success"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-4 text-success">Cảm nhận sau chuyến đi</h2>
+
+    <div id="reviewCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <blockquote class="blockquote">
+            <p>“Lịch trình gọn, hợp nhịp và có đủ thời gian để tận hưởng từng điểm dừng.”</p>
+            <footer class="blockquote-footer">Minh Anh, Hà Nội</footer>
+          </blockquote>
+        </div>
+
+        <div class="carousel-item">
+          <blockquote class="blockquote">
+            <p>“Mọi thay đổi về lịch trình đều được thông báo rõ ràng, khiến cả đoàn rất yên tâm.”</p>
+            <footer class="blockquote-footer">Quốc Dũng, TP.HCM</footer>
+          </blockquote>
+        </div>
+
+        <div class="carousel-item">
+          <blockquote class="blockquote">
+            <p>“Đặt tour nhanh, tư vấn đúng nhu cầu và được hỗ trợ tận tình suốt hành trình.”</p>
+            <footer class="blockquote-footer">Khánh Linh, Đà Nẵng</footer>
+          </blockquote>
+        </div>
+
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#reviewCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-success rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">Trước</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#reviewCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-success rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">Tiếp</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+  <section class="bg-success text-white text-center py-5">
+    <div class="container">
+      <h2 class="fw-bold mb-3">Bạn đã sẵn sàng đi chưa?</h2>
+      <p class="mb-4">Gửi nhu cầu để nhận gợi ý hành trình phù hợp với thời gian và ngân sách của bạn.</p>
+      <a href="contact.html" class="btn btn-light btn-lg">Nói với chúng tôi</a>
+    </div>
+  </section>
+
+
+ <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-1"> Golden Trip <i class="bi bi-stars"></i></p>
+      <p class="small mb-0">Email: hello.goldentrip@gmail.com • Phone: 0904 678 215</p>
+    </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    AOS.init();
+    document.querySelectorAll('.counter').forEach(counter => {
+      const update = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const inc = target / 10;
+        if(count < target){
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(update, 100);
+        } else counter.innerText = target;
+      };
+      update();
+    });
+  </script>
+</body>
+</html>
